@@ -1,4 +1,4 @@
-const cart = [];
+const cart = {};
 
 const balatro = [
   { name: "Jimbo", type: "Joker", img: "Joker.jpg", cost: 2 },
@@ -73,7 +73,7 @@ function injectcheckout() {
   container.insertAdjacentHTML(
     "beforeend",
     `<section class="checkout" >
-      <h2 class="checkouttext" id="checkout-heading">Cart (<span class="cart-count">0</span>)</h2>
+      <h2 class="checkouttext" id="checkout-heading">Cart</h2>
       <div class="cart-items" ></div>
       <p class="cart-total">Total: $<span>0</span></p>
     </section>`,
@@ -82,24 +82,24 @@ function injectcheckout() {
 
 function addtocart(index) {
   const item = balatro[index];
-  const cartItem = cart.find((entry) => entry.name === item.name);
+  const cartItem = cart[item.name];
 
   if (cartItem) {
     cartItem.quantity += 1;
   } else {
-    cart.push({ ...item, quantity: 1 });
+    cart[item.name] = { ...item, quantity: 1 };
   }
 
   showcart();
 }
 
 function updateQuantity(name, change) {
-  const cartItem = cart.find((entry) => entry.name === name);
+  const cartItem = cart[name];
   if (!cartItem) return;
 
   cartItem.quantity += change;
   if (cartItem.quantity <= 0) {
-    cart.splice(cart.indexOf(cartItem), 1);
+    delete cart[name];
   }
 
   showcart();
@@ -107,26 +107,25 @@ function updateQuantity(name, change) {
 
 function showcart() {
   const cartItems = document.querySelector(".cart-items");
-  const itemCount = cart.reduce((total, item) => total + item.quantity, 0);
-  const total = cart.reduce((sum, item) => sum + item.cost * item.quantity, 0);
+  const items = Object.values(cart);
+  const total = items.reduce((sum, item) => sum + item.cost * item.quantity, 0);
 
-  document.querySelector(".cart-count").textContent = itemCount;
   document.querySelector(".cart-total span").textContent = total;
   cartItems.replaceChildren();
 
-  if (cart.length === 0) {
+  if (items.length === 0) {
     const emptyMessage = document.createElement("p");
     emptyMessage.textContent = "Your cart is empty.";
     cartItems.append(emptyMessage);
     return;
   }
 
-  cart.forEach((item) => {
+  items.forEach((item) => {
     const row = document.createElement("div");
     row.className = "cart-item";
 
     const description = document.createElement("span");
-    description.textContent = `${item.name} — $${item.cost} × ${item.quantity}`;
+    description.textContent = `${item.name} $${item.cost} × ${item.quantity}`;
 
     const decreaseButton = document.createElement("button");
     decreaseButton.type = "button";
