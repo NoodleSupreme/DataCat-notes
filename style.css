@@ -2,8 +2,19 @@ body {
   font-family: "VT323", monospace;
   font-weight: 400;
   font-style: normal;
+  background-color: dimgray;
 }
-
+.hero {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  color: purple;
+  background-image:
+    linear-gradient(rgba(0, 66, 141, 0.8), rgba(151, 180, 212, 0.8)),
+    url(balalacut.jpg);
+  height: 100vh;
+  width: auto;
+}
 button,
 input {
   font-family: inherit;
@@ -16,17 +27,25 @@ input {
 }
 
 .filter-tabs {
+  color: goldenrod;
   display: flex;
   justify-content: center;
   padding: 1rem;
+  padding-left: 5;
+}
+
+.filter-tabs button {
   color: goldenrod;
+  margin-left: 1.5rem;
+  font-size: 1.5rem;
+  height: 4rem;
+  width: 7rem;
 }
 
 .container {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  background-color: dimgray;
 }
 
 .item-list {
@@ -45,6 +64,10 @@ input {
   min-height: 20rem;
   text-align: center;
   margin: 1rem;
+}
+
+.card button {
+  cursor: pointer;
 }
 .card-header {
   color: rgb(255, 0, 0);
