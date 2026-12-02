@@ -15,7 +15,7 @@ body {
   height: 100vh;
   width: auto;
 }
-button,
+
 input {
   font-family: inherit;
 }
@@ -40,6 +40,7 @@ input {
   font-size: 1.5rem;
   height: 4rem;
   width: 7rem;
+  cursor: pointer;
 }
 
 .container {
@@ -89,8 +90,8 @@ input {
   align-items: flex-start;
   flex-direction: column;
   background-color: rgb(26, 192, 156);
-  width: 50rem;
-  min-height: 10rem;
+  width: 80rem;
+  min-height: 12rem;
   margin: 1rem;
   padding: 2rem;
 }
@@ -101,6 +102,7 @@ input {
 
 .cart-items {
   width: 100%;
+  font-size: 4rem;
 }
 
 .cart-item {
