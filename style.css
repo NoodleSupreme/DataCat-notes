@@ -27,7 +27,7 @@ input {
 }
 
 .filter-tabs {
-  color: goldenrod;
+  color: rgb(248, 183, 19);
   display: flex;
   justify-content: center;
   padding: 1rem;
@@ -35,7 +35,11 @@ input {
 }
 
 .filter-tabs button {
-  color: goldenrod;
+  border: 2px solid black;
+  font-family: "VT323", monospace;
+  font-weight: 400;
+  font-style: normal;
+  color: rgb(248, 183, 19);
   margin-left: 1.5rem;
   font-size: 1.5rem;
   height: 4rem;
@@ -60,15 +64,21 @@ input {
   display: flex;
   align-items: center;
   flex-direction: column;
-  background-color: blue;
+  background-color: rgb(16, 66, 231);
   width: 15rem;
   min-height: 20rem;
   text-align: center;
   margin: 1rem;
+  border: 3px solid black;
 }
 
 .card button {
+  font-family: "VT323", monospace;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 1.5rem;
   cursor: pointer;
+  margin-top: 2rem;
 }
 .card-header {
   color: rgb(255, 0, 0);
@@ -76,7 +86,7 @@ input {
   margin: 0;
 }
 .cost {
-  color: goldenrod;
+  color: rgb(248, 183, 19);
   font-size: 1.8rem;
   margin: 0rem;
 }
@@ -86,14 +96,16 @@ input {
 }
 
 .checkout {
+  border: 3px solid black;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   flex-direction: column;
   background-color: rgb(26, 192, 156);
-  width: 80rem;
+  width: 40rem;
   min-height: 12rem;
   margin: 1rem;
   padding: 2rem;
+  font-size: 2rem;
 }
 
 .cart-total {
@@ -101,8 +113,11 @@ input {
 }
 
 .cart-items {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   width: 100%;
-  font-size: 4rem;
+  font-size: 3.5rem;
 }
 
 .cart-item {
